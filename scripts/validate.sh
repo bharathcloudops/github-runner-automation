@@ -154,9 +154,9 @@ validate_label_definition="RUNNER_LABELS: \${RUNNER_ORGANISATION_LABEL:-bharathc
 home_definition='HOME: /home/runner'
 
 if ! grep -Fq 'cpus: "0.50"' <<< "$deploy_compose" || \
-  ! grep -Fq 'memory: 2048M' <<< "$deploy_compose" || \
-  ! grep -Fq 'cpus: "0.70"' <<< "$validate_compose" || \
-  ! grep -Fq 'memory: 3072M' <<< "$validate_compose"; then
+  ! grep -Fq 'memory: 1024M' <<< "$deploy_compose" || \
+  ! grep -Fq 'cpus: "0.50"' <<< "$validate_compose" || \
+  ! grep -Fq 'memory: 1536M' <<< "$validate_compose"; then
   printf 'Deploy and validate runners must keep their pinned, distinct resource caps.\n' >&2
   exit 1
 fi
@@ -171,7 +171,7 @@ if ! grep -Fq "$deploy_name_definition" <<< "$deploy_compose" || \
   exit 1
 fi
 
-if ! grep -Fq 'quay.io/prometheus/node-exporter:v1.12.1' "$repository_root/compose.yaml" || \
+if ! grep -Fq 'quay.io/prometheus/node-exporter:v1.13.1' "$repository_root/compose.yaml" || \
   ! grep -Fq 'memory: 32M' "$repository_root/compose.yaml" || \
   ! grep -Fq 'github_runner_online' "$repository_root/scripts/export-metrics.sh" || \
   ! grep -Fq 'github_actions_oci_queued_jobs' "$repository_root/scripts/export-metrics.sh"; then
