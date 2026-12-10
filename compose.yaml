@@ -31,7 +31,7 @@ services:
       resources:
         limits:
           cpus: "0.50"
-          memory: 1024M
+          memory: 2048M
 
     #==========================================================================
     # DEPLOY RUNNER RUNTIME ENVIRONMENT
@@ -69,8 +69,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "0.30"
-          memory: 512M
+          cpus: "0.70"
+          memory: 3072M
 
     #==========================================================================
     # VALIDATE RUNNER RUNTIME ENVIRONMENT
@@ -105,7 +105,7 @@ services:
       resources:
         limits:
           cpus: "0.50"
-          memory: 1024M
+          memory: 2048M
 
     environment:
       GITHUB_API_URL: ${GITHUB_API_URL:-https://api.github.com}
@@ -135,8 +135,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "0.30"
-          memory: 512M
+          cpus: "0.70"
+          memory: 3072M
 
     environment:
       GITHUB_API_URL: ${GITHUB_API_URL:-https://api.github.com}
