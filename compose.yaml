@@ -158,7 +158,7 @@ services:
   #============================================================================
 
   runner-metrics:
-    image: quay.io/prometheus/node-exporter:v1.12.1
+    image: quay.io/prometheus/node-exporter:v1.13.1
     command:
       - --path.rootfs=/host
       - --collector.textfile.directory=/host/var/lib/github-runner-metrics
