@@ -31,8 +31,8 @@ comparison.
 
 | Runner | Labels | Purpose | Resource cap |
 | --- | --- | --- | --- |
-| `bharathcloudops-oci-platform-deploy-01` | `bharathcloudops`, `oci-platform`, `deploy` | Terraform apply, container publish, deploy, backup pipelines - anything that mutates production | 0.50 CPU, 2048 MB |
-| `bharathcloudops-oci-platform-validate-01` | `bharathcloudops`, `oci-platform`, `validate` | Lint, ShellCheck, `terraform validate`/`plan`, unit tests, repository validation | 0.70 CPU, 3072 MB |
+| `bharathcloudops-oci-platform-deploy-01` | `bharathcloudops`, `oci-platform`, `deploy` | Terraform apply, container publish, deploy, backup pipelines - anything that mutates production | 0.50 CPU, 1024 MB |
+| `bharathcloudops-oci-platform-validate-01` | `bharathcloudops`, `oci-platform`, `validate` | Lint, ShellCheck, `terraform validate`/`plan`, unit tests, repository validation | 0.50 CPU, 1536 MB |
 
 Runner names follow `bharathcloudops-<cloud>-<server>-<role>-<sequence>`. The
 cloud and server segments identify the OCI `platform` host, the role is `deploy` or `validate`, and the
@@ -62,9 +62,9 @@ RUNNER PROFILE
 | Docker Buildx | `0.37.1` |
 | Docker Compose | `5.5.1` |
 | Runner mode | `--ephemeral` (one job per registration, then re-registers) |
-| `runner-deploy` limit | 0.50 CPU and 2048 MB memory |
-| `runner-validate` limit | 0.70 CPU and 3072 MB memory |
-| Combined worst case | 2.40 CPU and 10240 MB memory across both runner pairs on the 2 OCPU / 12 GB `platform` host |
+| `runner-deploy` limit | 0.50 CPU and 1024 MB memory |
+| `runner-validate` limit | 0.50 CPU and 1536 MB memory |
+| Combined worst case | 2.00 CPU and 5120 MB memory across both runner pairs on the 1 OCPU / 6 GB `platform` host |
 
 A private node-exporter endpoint adds a 0.02 CPU / 32 MB cap and exposes OCI
 `platform` host capacity plus runner API state to the existing Prometheus
