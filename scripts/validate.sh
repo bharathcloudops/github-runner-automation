@@ -154,9 +154,9 @@ validate_label_definition="RUNNER_LABELS: \${RUNNER_ORGANISATION_LABEL:-bharathc
 home_definition='HOME: /home/runner'
 
 if ! grep -Fq 'cpus: "0.50"' <<< "$deploy_compose" || \
-  ! grep -Fq 'memory: 1024M' <<< "$deploy_compose" || \
-  ! grep -Fq 'cpus: "0.30"' <<< "$validate_compose" || \
-  ! grep -Fq 'memory: 512M' <<< "$validate_compose"; then
+  ! grep -Fq 'memory: 2048M' <<< "$deploy_compose" || \
+  ! grep -Fq 'cpus: "0.70"' <<< "$validate_compose" || \
+  ! grep -Fq 'memory: 3072M' <<< "$validate_compose"; then
   printf 'Deploy and validate runners must keep their pinned, distinct resource caps.\n' >&2
   exit 1
 fi
